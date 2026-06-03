@@ -1,8 +1,10 @@
 import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { RecentTrainings } from '@/components/recent-trainings';
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -55,12 +57,16 @@ export default async function DashboardPage() {
             Browse movements
           </Button>
         </Link>
-        <Link href="/dashboard/profile">
-          <Button variant="outline" className="border-gray-700 text-gray-300 hover:bg-gray-800">
-            Profile
+        <Link href="/dashboard/training/new">
+          <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">
+            Log New Training
           </Button>
         </Link>
       </div>
+
+      <Suspense fallback={null}>
+        <RecentTrainings />
+      </Suspense>
     </div>
   );
 }
