@@ -74,7 +74,7 @@ function VerifyEmailContent() {
         {status === 'error' && (
           <>
             <p className="text-red-400">{message}</p>
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row">
               <Button
                 onClick={() => router.push('/auth/login')}
                 variant="outline"
