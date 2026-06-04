@@ -1,4 +1,5 @@
 .env*
+!.env.example
 .pnpm-store
 .idea
 node_modules
