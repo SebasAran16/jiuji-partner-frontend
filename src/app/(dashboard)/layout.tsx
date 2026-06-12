@@ -13,6 +13,10 @@ export default async function DashboardLayout({
     redirect('/auth/login');
   }
 
+  if ((session?.user as any)?.role === 'ADMIN') {
+    redirect('/admin/dashboard');
+  }
+
   return (
     <div className="min-h-screen bg-[#0d1117]">
       <NavBar />

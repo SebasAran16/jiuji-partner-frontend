@@ -12,6 +12,7 @@ declare module 'next-auth' {
       firstName?: string;
       lastName?: string;
       avatarUrl?: string | null;
+      role?: string;
     };
   }
 }
@@ -24,5 +25,7 @@ declare module 'next-auth/jwt' {
     firstName?: string;
     lastName?: string;
     avatarUrl?: string | null;
+    role?: string;
   }
 }
+

@@ -19,10 +19,13 @@ export function NavBar() {
   const { data: session } = useSession();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const isAdmin = (session?.user as any)?.role === 'ADMIN';
+
   const navLinks = [
     { href: '/dashboard', label: 'Dashboard' },
     { href: '/dashboard/movements', label: 'Movements' },
     { href: '/dashboard/profile', label: 'Profile' },
+    ...(isAdmin ? [{ href: '/admin/dashboard', label: 'Admin' }] : []),
   ];
 
   const initials = session?.user?.email?.charAt(0).toUpperCase() || 'U';

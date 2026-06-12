@@ -83,6 +83,11 @@ describe('AuthForm', () => {
       const link = screen.getAllByRole('link', { name: /sign up/i })[0];
       expect(link).toHaveAttribute('href', '/auth/register');
     });
+
+    it('does not show password strength indicator', () => {
+      render(<AuthForm mode="login" />);
+      expect(screen.queryByText(/at least 8 characters/i)).not.toBeInTheDocument();
+    });
   });
 
   describe('register mode', () => {
@@ -106,7 +111,7 @@ describe('AuthForm', () => {
         json: async () => ({ accessToken: 'test-token' }),
       });
       render(<AuthForm mode="register" />);
-      await fillAndSubmit('new@example.com', 'secure123');
+      await fillAndSubmit('new@example.com', 'Secure@123');
       expect(global.fetch).toHaveBeenCalledWith(
         expect.stringContaining('/auth/register'),
         expect.objectContaining({
@@ -116,7 +121,7 @@ describe('AuthForm', () => {
       );
       expect(mockSignIn).toHaveBeenCalledWith('credentials', {
         email: 'new@example.com',
-        password: 'secure123',
+        password: 'Secure@123',
         isRegister: 'true',
         accessToken: 'test-token',
         redirect: false,
@@ -131,7 +136,7 @@ describe('AuthForm', () => {
         json: async () => ({ message: 'Email already in use' }),
       });
       render(<AuthForm mode="register" />);
-      await fillAndSubmit('existing@example.com', 'password123');
+      await fillAndSubmit('existing@example.com', 'Password@123');
       expect(screen.getByText(/email already in use/i)).toBeInTheDocument();
       expect(mockToastError).toHaveBeenCalledWith('Email already in use');
     });
@@ -140,6 +145,20 @@ describe('AuthForm', () => {
       render(<AuthForm mode="register" />);
       const link = screen.getAllByRole('link', { name: /sign in/i })[0];
       expect(link).toHaveAttribute('href', '/auth/login');
+    });
+
+    it('shows password strength indicator', () => {
+      render(<AuthForm mode="register" />);
+      expect(screen.getByText(/at least 8 characters/i)).toBeInTheDocument();
+      expect(screen.getByText(/contains a number/i)).toBeInTheDocument();
+      expect(screen.getByText(/contains a symbol/i)).toBeInTheDocument();
+    });
+
+    it('blocks submission when password does not meet requirements', async () => {
+      render(<AuthForm mode="register" />);
+      await fillAndSubmit('test@example.com', 'short');
+      expect(global.fetch).not.toHaveBeenCalled();
+      expect(mockSignIn).not.toHaveBeenCalled();
     });
   });
 });

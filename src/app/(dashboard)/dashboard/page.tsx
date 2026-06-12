@@ -2,7 +2,7 @@ import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { RecentTrainings } from '@/components/recent-trainings';
 
@@ -14,6 +14,7 @@ export default async function DashboardPage() {
   }
 
   const email = session.user.email || '';
+  const role = (session?.user as any)?.role;
 
   return (
     <div className="space-y-8">
@@ -63,6 +64,22 @@ export default async function DashboardPage() {
           </Button>
         </Link>
       </div>
+
+      {role === 'ADMIN' && (
+        <Card className="border-emerald-800/50 bg-gray-900">
+          <CardHeader>
+            <CardTitle className="text-sm font-medium text-emerald-400">Admin Panel</CardTitle>
+            <CardDescription className="text-gray-500">Manage the video library</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/admin/dashboard">
+              <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">
+                Go to Admin Dashboard
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      )}
 
       <Suspense fallback={null}>
         <RecentTrainings />

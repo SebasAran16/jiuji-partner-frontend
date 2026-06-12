@@ -8,9 +8,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { PasswordStrengthIndicator } from '@/components/password-strength-indicator';
 
 interface AuthFormProps {
   mode: 'login' | 'register';
+}
+
+function passwordMeetsRequirements(p: string): boolean {
+  return p.length >= 8 && /\d/.test(p) && /[!@#$%^&*(),.?":{}|<>_\-]/.test(p);
 }
 
 export function AuthForm({ mode }: AuthFormProps) {
@@ -18,13 +23,20 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [emailForResend, setEmailForResend] = useState('');
+  const [password, setPassword] = useState('');
 
   async function handleSubmit(formData: FormData) {
     setLoading(true);
     setError('');
 
     const email = formData.get('email') as string;
-    const password = formData.get('password') as string;
+    const passwordValue = formData.get('password') as string;
+
+    if (mode === 'register' && !passwordMeetsRequirements(passwordValue)) {
+      setError('Password must be at least 8 characters with a number and a symbol');
+      setLoading(false);
+      return;
+    }
 
     try {
       if (mode === 'register') {
@@ -128,8 +140,11 @@ export function AuthForm({ mode }: AuthFormProps) {
               type="password"
               placeholder="••••••••"
               required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               className="bg-gray-800 border-gray-700 text-gray-100"
             />
+            {mode === 'register' && <PasswordStrengthIndicator password={password} />}
           </div>
           {error && (
             <div className="space-y-2">
@@ -148,7 +163,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           )}
           <Button
             type="submit"
-            disabled={loading}
+            disabled={loading || (mode === 'register' && !passwordMeetsRequirements(password))}
             className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
           >
             {loading

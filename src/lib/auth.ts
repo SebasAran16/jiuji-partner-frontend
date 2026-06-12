@@ -66,6 +66,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             token.firstName = profile.firstName;
             token.lastName = profile.lastName;
             token.avatarUrl = profile.avatarUrl;
+            token.role = profile.role || 'USER';
           }
         } catch {
           // Profile fetch failed — keep existing token data
@@ -82,6 +83,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       (session.user as any).firstName = token.firstName as string;
       (session.user as any).lastName = token.lastName as string;
       (session.user as any).avatarUrl = token.avatarUrl as string;
+      (session.user as any).role = token.role as string;
       return session;
     },
   },
