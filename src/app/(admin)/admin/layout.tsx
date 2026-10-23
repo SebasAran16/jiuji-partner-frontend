@@ -22,8 +22,7 @@ export default async function AdminLayout({
   const adminLinks = [
     { href: '/admin/dashboard', label: 'Dashboard' },
     { href: '/admin/videos', label: 'Videos' },
-    { href: '/admin/videos/new', label: 'New Video' },
-    { href: '/admin/videos/import', label: 'Import' },
+    { href: '/admin/movements', label: 'Movements' },
     { href: queuesUrl, label: 'Queues', external: true },
   ];
 
