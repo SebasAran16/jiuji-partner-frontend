@@ -17,7 +17,8 @@ export default async function AdminLayout({
   }
 
   const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
-  const queuesUrl = `${apiUrl}/admin/queues?token=${token}`;
+  // In phone mode the dashboard is served from this origin (see next.config.ts).
+  const queuesUrl = `${apiUrl === '/backend' ? '' : apiUrl}/admin/queues?token=${token}`;
 
   const adminLinks = [
     { href: '/admin/dashboard', label: 'Dashboard' },
