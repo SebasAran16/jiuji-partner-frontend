@@ -4,6 +4,9 @@ import Credentials from 'next-auth/providers/credentials';
 const apiUrl = process.env.API_URL_INTERNAL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  // Phone mode (`./jjp start --phone`) has no AUTH_URL, and Auth.js reads that empty
+  // value before AUTH_TRUST_HOST, so the flag has to be passed here.
+  trustHost: process.env.AUTH_TRUST_HOST === 'true' || undefined,
   providers: [
     Credentials({
       name: 'credentials',
